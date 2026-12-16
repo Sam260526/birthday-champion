@@ -157,37 +157,7 @@ document.getElementById('lockerAnswer').addEventListener('keydown',e=>{if(e.key=
 </body>
 </html>'''
 
-(base / "index.html").write_text(html, encoding="utf-8")
 
-readme = """LAKSH VOHRA — BIRTHDAY BROADCAST WEBSITE
-
-CONTENTS
-- index.html
-- assets/virat-rcb-reference.webp (the photograph you uploaded)
-
-HOW TO USE WITH YOUR EXISTING GITHUB PAGES REPOSITORY
-1. Extract this ZIP.
-2. In your existing birthday-champion repository, upload/replace index.html.
-3. Create an assets folder in the repository and upload virat-rcb-reference.webp.
-4. Commit the changes. GitHub Pages will publish the update.
-
-OPTIONAL STADIUM VIDEO
-The site is already wired to play assets/stadium.mp4 as a muted, looping background.
-Download a suitable cricket/stadium clip from one of these free-stock pages, check the clip's individual licence, rename it stadium.mp4, and upload it into assets/:
-- Pexels cricket stadium at night: https://www.pexels.com/video/cricket-stadium-at-night-11755921/
-- Pexels aerial cricket match in India: https://www.pexels.com/video/aerial-night-view-of-cricket-match-in-india-32311041/
-- Mixkit free stadium footage: https://mixkit.co/free-stock-video/stadium/
-
-The website works without the video; it uses a dark blue gradient fallback.
-The 18-to-21 transition is built as webpage animation, not baked into a poster.
-Personal message and personal photos/videos are intentionally left as placeholders for you to supply.
-This is an independent fan tribute, not affiliated with RCB or Virat Kohli.
-"""
-(base / "README.txt").write_text(readme, encoding="utf-8")
-
-zip_path = Path("/mnt/data/laksh_birthday_broadcast_site.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for p in base.rglob("*"):
         if p.is_file():
             z.write(p, p.relative_to(base.parent))
 print(f"Created: {zip_path}")
