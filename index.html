@@ -1,649 +1,205 @@
+from pathlib import Path
+import shutil, zipfile, textwrap, os
 
-<!DOCTYPE html>
+base = Path("/mnt/data/laksh_birthday_site")
+assets = base / "assets"
+assets.mkdir(parents=True, exist_ok=True)
+
+# Use the exact photograph uploaded by the user.
+src_img = Path("/mnt/data/image.webp")
+if src_img.exists():
+    shutil.copy2(src_img, assets / "virat-rcb-reference.webp")
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laksh 21 | The Birthday Edition</title>
-
+<meta name="theme-color" content="#06152b">
+<title>Laksh Vohra — The Next Innings</title>
 <style>
-:root {
-  --gold: #e9bd69;
-  --red: #b7192b;
-  --dark: #090b12;
-  --white: #f8f3e8;
-  --muted: #aaa9a5;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--dark);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
-}
-
-button {
-  cursor: pointer;
-  font: inherit;
-}
-
-section {
-  padding: 90px 8%;
-}
-
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 11px;
-  text-transform: uppercase;
-}
-
-h1, h2 {
-  font-family: Georgia, serif;
-  font-weight: 500;
-}
-
-h2 {
-  font-size: clamp(32px, 5vw, 55px);
-  margin: 15px 0 25px;
-}
-
-.gold { color: var(--gold); }
-
-.center { text-align: center; }
-
-/* OPENING */
-
-#opening {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 35px 20px;
-  background:
-    radial-gradient(ellipse at center, #492313 0%, #191015 48%, #080910 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-#opening::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0,
-    transparent 80px,
-    rgba(233,189,105,.035) 81px
-  );
-  pointer-events: none;
-}
-
-.opening-title {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 12px;
-  margin-bottom: 30px;
-}
-
-.jerseys {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(15px, 5vw, 65px);
-  width: 100%;
-  max-width: 650px;
-  margin: 25px auto;
-}
-
-.jersey {
-  width: min(36vw, 210px);
-  height: 245px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  clip-path: polygon(25% 0, 75% 0, 100% 18%, 85% 36%, 80% 100%, 20% 100%, 15% 36%, 0 18%);
-  box-shadow: 0 0 30px #000;
-}
-
-.jersey::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 30%;
-  width: 40%;
-  height: 15%;
-  border: 2px solid rgba(255,255,255,.25);
-  border-top: 0;
-}
-
-.india {
-  background: linear-gradient(140deg, #153d88, #071b4b);
-  border: 2px solid #6c8dd1;
-}
-
-.laksh-jersey {
-  background: linear-gradient(140deg, #c12c32, #5d0718);
-}
-
-.jersey-name {
-  font-size: clamp(10px, 2vw, 15px);
-  letter-spacing: 2px;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.jersey-number {
-  font-size: clamp(48px, 9vw, 75px);
-  font-weight: 900;
-  line-height: 1;
-  margin-top: 12px;
-}
-
-.transition-symbol {
-  color: var(--gold);
-  font-size: clamp(25px, 5vw, 45px);
-  font-weight: bold;
-}
-
-.transition-line {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: clamp(30px, 6vw, 52px);
-  margin: 10px 0;
-  animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 5px #b87d32; }
-  to { text-shadow: 0 0 25px #ffd98c; }
-}
-
-.opening-subtitle {
-  color: #ded2b9;
-  letter-spacing: 3px;
-  font-size: 11px;
-  margin: 12px 0 30px;
-}
-
-.primary-btn {
-  background: var(--gold);
-  border: none;
-  color: #17100a;
-  font-weight: bold;
-  padding: 16px 27px;
-  letter-spacing: 2px;
-  font-size: 11px;
-  transition: .3s;
-}
-
-.primary-btn:hover {
-  background: white;
-  transform: translateY(-3px);
-}
-
-/* BROADCAST */
-
-#broadcast {
-  display: none;
-  min-height: 100vh;
-  text-align: center;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  background:
-    linear-gradient(rgba(5,8,15,.55), rgba(5,8,15,.92)),
-    radial-gradient(ellipse at center, #68271e, #080910 75%);
-}
-
-#broadcast.show {
-  display: flex;
-  animation: fadeIn 1.5s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.broadcast-label {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.broadcast-heading {
-  font-size: clamp(40px, 8vw, 85px);
-  line-height: 1.05;
-  margin-bottom: 25px;
-}
-
-.commentary {
-  max-width: 650px;
-  line-height: 1.9;
-  color: #ddd4c5;
-  font-family: Georgia, serif;
-  font-size: 19px;
-  margin: 0 auto 35px;
-  padding: 0 15px;
-}
-
-.scroll-link {
-  color: var(--gold);
-  text-decoration: none;
-  letter-spacing: 2px;
-  font-size: 12px;
-}
-
-/* PROFILE */
-
-.profile {
-  background: #10131d;
-  text-align: center;
-}
-
-.profile-card {
-  max-width: 750px;
-  margin: 35px auto 0;
-  padding: 45px 25px;
-  border: 1px solid rgba(233,189,105,.4);
-  background: linear-gradient(145deg, #20232d, #11131b);
-}
-
-.profile-number {
-  font-size: 95px;
-  font-weight: bold;
-  color: var(--gold);
-  font-family: Georgia, serif;
-}
-
-.profile-name {
-  font-size: 35px;
-  letter-spacing: 7px;
-  margin: 10px 0;
-}
-
-.profile-detail {
-  color: var(--muted);
-  letter-spacing: 2px;
-  line-height: 2;
-  font-size: 12px;
-}
-
-/* SCORECARD */
-
-.scorecard {
-  background: #090b12;
-  text-align: center;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  max-width: 800px;
-  margin: 40px auto;
-}
-
-.stat {
-  background: #171b27;
-  border: 1px solid #33313a;
-  padding: 28px 12px;
-}
-
-.stat-number {
-  font-size: 32px;
-  color: var(--gold);
-  font-weight: bold;
-}
-
-.stat-label {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: var(--muted);
-  margin-top: 10px;
-}
-
-.stat-note {
-  font-size: 12px;
-  color: #ddd;
-  margin-top: 8px;
-}
-
-/* ARCHIVES */
-
-.archives {
-  background: #15151c;
-  text-align: center;
-}
-
-.archive-placeholder {
-  border: 1px dashed #8e713f;
-  padding: 55px 20px;
-  max-width: 750px;
-  margin: 25px auto;
-  color: var(--muted);
-  line-height: 2;
-}
-
-.archive-placeholder strong {
-  color: var(--gold);
-}
-
-/* LOCKER ROOM */
-
-.locker {
-  background: linear-gradient(145deg, #300e18, #0c0c13);
-  text-align: center;
-}
-
-.locker-card {
-  max-width: 600px;
-  margin: 30px auto;
-  padding: 35px 20px;
-  background: rgba(0,0,0,.35);
-  border: 1px solid #a77b46;
-}
-
-.quiz-question {
-  font-family: Georgia, serif;
-  font-size: 22px;
-  margin: 20px 0;
-}
-
-.quiz-options {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.quiz-options button {
-  padding: 12px 20px;
-  background: #25222a;
-  border: 1px solid #9c7846;
-  color: white;
-}
-
-.quiz-options button:hover {
-  background: #8e2630;
-}
-
-#secret-message {
-  display: none;
-  margin-top: 25px;
-  color: var(--gold);
-  line-height: 1.8;
-}
-
-/* FINAL */
-
-.final {
-  background: #080910;
-  text-align: center;
-  min-height: 55vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.final-number {
-  color: var(--gold);
-  font-size: clamp(90px, 18vw, 160px);
-  font-family: Georgia, serif;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #777;
-  font-size: 10px;
-  letter-spacing: 2px;
-  background: #080910;
-}
-
-@media (max-width: 500px) {
-  section { padding: 70px 6%; }
-  .jersey { height: 185px; }
-  .stats-grid { gap: 9px; }
-  .stat { padding: 22px 8px; }
-  .profile-number { font-size: 75px; }
-}
+:root{--navy:#06152b;--navy2:#0a2342;--blue:#1768b4;--electric:#4da3ff;--red:#a8172b;--gold:#d9b66d;--cream:#f4efe4;--muted:#9fb1c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--cream);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}a{color:inherit}.grain:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+#intro{position:relative;min-height:100svh;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#123d68 0%,#081d38 43%,#020914 100%)}
+#stadiumVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.32;filter:saturate(.65) contrast(1.1)}
+#intro:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(1,8,18,.8),rgba(3,15,31,.28),rgba(1,8,18,.82)),linear-gradient(0deg,#06152b 0%,transparent 42%,rgba(2,8,18,.55))}
+.light{position:absolute;top:-20%;width:38vw;height:80vh;filter:blur(55px);opacity:.16;background:#4da3ff;transform:rotate(25deg);z-index:-1}.light.left{left:-18%}.light.right{right:-18%;background:#b51e38;transform:rotate(-25deg)}
+.topline{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid #d9b66d44;letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(--muted);z-index:3}.brand{color:var(--gold);font-weight:700;letter-spacing:.28em}
+.hero{width:min(1100px,92vw);text-align:center;padding:100px 0 70px;position:relative}.eyebrow{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-size:11px}
+.number-stage{height:clamp(220px,38vw,420px);display:grid;place-items:center;position:relative;margin:12px auto 0}
+.number{position:absolute;font-family:Georgia,serif;font-weight:900;font-size:clamp(180px,31vw,390px);line-height:.8;letter-spacing:-.09em;color:transparent;background:linear-gradient(145deg,#fff0bd 4%,#c89c45 35%,#fff0b5 52%,#9b6d26 75%,#f2d58c 95%);-webkit-background-clip:text;background-clip:text;text-shadow:0 12px 50px #0009;filter:drop-shadow(0 0 24px #d9b66d33);transform-origin:center;will-change:transform,opacity,filter}
+#num18{opacity:0;transform:scale(.72) translateY(28px);animation:numberIn 1.2s cubic-bezier(.16,1,.3,1) .4s forwards}
+#num21{opacity:0;transform:scale(1.24);filter:blur(18px);letter-spacing:-.07em}
+.number-stage.playing #num18{animation:numberOut 1.55s cubic-bezier(.65,0,.35,1) forwards}
+.number-stage.playing #num21{animation:numberInMorph 1.65s cubic-bezier(.16,1,.3,1) .72s forwards}
+@keyframes numberIn{to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes numberOut{0%{opacity:1;transform:scale(1);filter:blur(0)}45%{opacity:.92;transform:scale(1.04);filter:blur(1px)}100%{opacity:0;transform:scale(.62) translateY(-12px);filter:blur(20px)}}
+@keyframes numberInMorph{0%{opacity:0;transform:scale(1.22);filter:blur(20px)}55%{opacity:.9;filter:blur(3px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+.number-stage:after{content:"";position:absolute;width:min(56vw,580px);height:2px;background:linear-gradient(90deg,transparent,var(--gold),#fff4c8,var(--gold),transparent);top:65%;opacity:0;box-shadow:0 0 25px #d9b66d;transition:opacity .5s}
+.number-stage.playing:after{opacity:1}
+.transition-caption{min-height:26px;color:#c7d5e7;letter-spacing:.42em;text-transform:uppercase;font-size:11px;margin-top:-8px}
+.hero-title{font-family:Georgia,serif;font-size:clamp(34px,6vw,76px);font-weight:400;line-height:1.02;margin:22px 0 12px;letter-spacing:-.035em}
+.hero-title span{color:var(--gold);font-style:italic}
+.hero-sub{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#c1d0e2}
+.enter{margin:38px auto 0;border:1px solid var(--gold);background:linear-gradient(110deg,#0b2a4d,#07172c);color:var(--cream);padding:17px 30px;letter-spacing:.2em;text-transform:uppercase;font-size:11px;cursor:pointer;transition:.3s;box-shadow:0 0 0 4px #d9b66d0d}
+.enter:hover{background:#153d66;box-shadow:0 0 28px #4da3ff55;transform:translateY(-3px)}
+.scroll{display:block;margin-top:28px;color:var(--muted);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+.scroll:after{content:"↓";display:block;color:var(--gold);font-size:22px;margin-top:9px}
+#broadcast{padding:100px 7vw 90px;background:linear-gradient(180deg,#06152b,#0a2342 55%,#06152b);border-top:1px solid #d9b66d55}
+.section-kicker{text-align:center;color:var(--gold);font-size:10px;letter-spacing:.34em;text-transform:uppercase}
+h2{font:400 clamp(34px,5vw,62px)/1.05 Georgia,serif;text-align:center;margin:17px 0 22px}
+.lede{max-width:760px;text-align:center;margin:0 auto;color:#c1d0e2;font:italic 18px/1.7 Georgia,serif}
+.announcer{max-width:900px;margin:55px auto 0;border-top:1px solid #d9b66d66;border-bottom:1px solid #d9b66d66;padding:26px 0;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+.announcer small{color:var(--gold);letter-spacing:.2em;text-transform:uppercase}.announcer p{font:italic 20px/1.6 Georgia,serif;margin:12px 0 0}.mic{font-size:36px;color:var(--gold)}
+.section{padding:100px 7vw;border-top:1px solid #ffffff12}.profile-grid{max-width:1050px;margin:45px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:linear-gradient(145deg,#0c2a4b,#07182e);border:1px solid #4da3ff35;padding:30px;min-height:190px}.panel h3{font:26px Georgia,serif;color:var(--gold);margin:0 0 12px}.panel p{color:#b8c9dd;line-height:1.7;margin:0}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.tag{border:1px solid #d9b66d55;padding:8px 11px;color:#e4d3a8;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.score-grid{max-width:1000px;margin:42px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#081c34;border:1px solid #d9b66d55;padding:24px 15px;text-align:center;transition:.25s}.stat:hover{transform:translateY(-5px);border-color:var(--electric)}.stat strong{display:block;font:42px Georgia,serif;color:var(--gold)}.stat span{font-size:10px;color:#b8c9dd;letter-spacing:.14em;text-transform:uppercase}.disclaimer{text-align:center;color:#7189a5;font-size:11px;margin-top:18px}
+.archive-grid{max-width:1000px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.archive{min-height:210px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#12385e,#07172b);border:1px solid #4da3ff44;position:relative;overflow:hidden}.archive:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#020914dd,transparent 75%)}.archive>*{position:relative}.archive .num{font:italic 44px Georgia,serif;color:#d9b66d66}.archive h3{font:24px Georgia,serif;margin:8px 0}.archive p{font-size:12px;color:#b8c9dd;line-height:1.5;margin:0}.placeholder{border-style:dashed}
+.locker{max-width:720px;margin:40px auto 0;text-align:center;background:#081c34;border:1px solid #d9b66d66;padding:35px}.locker input{width:min(280px,100%);padding:14px;background:#06152b;border:1px solid #55708f;color:white;text-align:center;letter-spacing:.15em;margin:15px 0}.locker button{padding:14px 22px;background:var(--gold);border:0;color:#09172a;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.feedback{min-height:22px;color:var(--gold);font-size:13px}
+.final{min-height:70vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,#164b79,#06152b 65%);padding:90px 7vw}.final h2{max-width:850px}.message-slot{max-width:720px;margin:20px auto;color:#c1d0e2;font:italic 18px/1.8 Georgia,serif;border-top:1px solid #d9b66d55;border-bottom:1px solid #d9b66d55;padding:28px 0}.footer{text-align:center;padding:24px;color:#7189a5;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:700px){.topline{padding:16px 5vw;font-size:8px}.hero{padding-top:110px}.number-stage{height:250px}.profile-grid,.archive-grid{grid-template-columns:1fr}.score-grid{grid-template-columns:repeat(2,1fr)}.announcer{grid-template-columns:1fr}.mic{display:none}.section{padding:75px 6vw}.hero-sub{line-height:1.8}.number{font-size:47vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
-<body>
-
-<!-- OPENING: THE 18 TO 21 TRANSITION -->
-
-<section id="opening">
-  <div class="opening-title">THE LEGACY. THE NEXT CHAPTER.</div>
-
-  <div class="jerseys">
-    <div>
-      <div class="jersey india">
-        <div class="jersey-name">VIRAT KOHLI</div>
-        <div class="jersey-number">18</div>
-      </div>
-      <div class="opening-subtitle">THE INSPIRATION</div>
+<body class="grain">
+<section id="intro">
+  <video id="stadiumVideo" autoplay muted loop playsinline poster="assets/stadium-poster.jpg">
+    <source src="assets/stadium.mp4" type="video/mp4">
+  </video>
+  <div class="light left"></div><div class="light right"></div>
+  <div class="topline"><span class="brand">THE BIRTHDAY BROADCAST</span><span>09 JANUARY 2027&nbsp; · &nbsp;EDITION 21</span></div>
+  <main class="hero">
+    <div class="eyebrow">One legend inspires another</div>
+    <div class="number-stage" id="numberStage" aria-label="18 transforms into 21">
+      <div class="number" id="num18">18</div>
+      <div class="number" id="num21">21</div>
     </div>
-
-    <div class="transition-symbol">→</div>
-
-    <div>
-      <div class="jersey laksh-jersey">
-        <div class="jersey-name">VOHRA</div>
-        <div class="jersey-number">21</div>
-      </div>
-      <div class="opening-subtitle">THE NEXT CHAPTER</div>
-    </div>
-  </div>
-
-  <div class="transition-line">18 → 21</div>
-  <p class="opening-subtitle">ONE LEGEND INSPIRES ANOTHER.</p>
-
-  <button class="primary-btn" onclick="startBroadcast()">
-    ENTER THE BIRTHDAY BROADCAST →
-  </button>
+    <div class="transition-caption" id="transitionCaption">THE NEXT INNINGS BEGIN</div>
+    <h1 class="hero-title">A new chapter.<br><span>A familiar kind of greatness.</span></h1>
+    <div class="hero-sub">Presenting · Laksh Vohra · 21</div>
+    <button class="enter" id="enterBtn">Enter the birthday broadcast&nbsp; →</button>
+    <a class="scroll" href="#broadcast">Scroll to begin</a>
+  </main>
 </section>
-
-<!-- COMMENTATOR INTRODUCTION -->
 
 <section id="broadcast">
-  <div class="broadcast-label">LIVE • THE BIRTHDAY EDITION</div>
-
-  <h1 class="broadcast-heading">
-    THE MAN.<br>
-    THE MYTH.<br>
-    <span class="gold">THE BOWLER.</span>
-  </h1>
-
-  <div class="commentary">
-    Ladies and gentlemen, welcome to a very special edition.
-    Tonight, we celebrate a player whose story is far from ordinary.
-
-    A fast bowler. An RCB loyalist. An admirer of the number 18.
-    A man known for his patience, his composure and his
-    extraordinary ability to blush.
-
-    He has officially entered a new innings.
-
-    <br><br>
-    <strong class="gold">LAKSH VOHRA. TWENTY-ONE.</strong>
-  </div>
-
-  <a href="#profile" class="scroll-link">LET'S MEET THE PLAYER ↓</a>
-</section>
-
-<!-- PLAYER PROFILE -->
-
-<section class="profile" id="profile">
-  <div class="eyebrow">PLAYER PROFILE • 001</div>
-  <h2>Meet the <span class="gold">Man of the Match.</span></h2>
-
-  <div class="profile-card">
-    <div class="profile-number">21</div>
-    <div class="profile-name">LAKSH VOHRA</div>
-    <div class="profile-detail">
-      RIGHT-HANDED HEART • FAST BOWLER<br>
-      ROYAL CHALLENGERS BENGALURU<br>
-      CAPRICORN • THE SADHU BABA EDITION
-    </div>
-  </div>
-
-  <p style="max-width:650px;margin:30px auto;color:#c9c5bd;line-height:1.9">
-    Thoughtful. Observant. Ambitious. Patient.
-    A quiet presence with a remarkable ability to care
-    for the people around him.
-  </p>
-</section>
-
-<!-- SCORECARD -->
-
-<section class="scorecard" id="scorecard">
-  <div class="eyebrow">THE CAREER SCORECARD</div>
-  <h2>Numbers that <span class="gold">matter.</span></h2>
-
-  <div class="stats-grid">
-    <div class="stat">
-      <div class="stat-number">21</div>
-      <div class="stat-label">YEARS ON THE PLANET</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-number">1</div>
-      <div class="stat-label">LEGENDARY HAT-TRICK</div>
-      <div class="stat-note">Academy cricket archives</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-number">18</div>
-      <div class="stat-label">THE INSPIRATION</div>
-      <div class="stat-note">King Kohli supremacy</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-number">100/100</div>
-      <div class="stat-label">PATIENCE LEVEL</div>
-      <div class="stat-note">Almost impossible to annoy</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-number">21/10</div>
-      <div class="stat-label">SADHU BABA RATING</div>
-      <div class="stat-note">A certified calm individual</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-number">MAX</div>
-      <div class="stat-label">BLUSH POTENTIAL</div>
-      <div class="stat-note">Especially under pressure</div>
-    </div>
-  </div>
-
-  <p style="color:#888;font-size:11px">
-    Some figures are playful birthday statistics, not official cricket records.
-  </p>
-</section>
-
-<!-- DOCUMENTARY ARCHIVES -->
-
-<section class="archives" id="archives">
-  <div class="eyebrow">BEHIND THE PLAYER</div>
-  <h2>The <span class="gold">Archives.</span></h2>
-
-  <div class="archive-placeholder">
-    <strong>THE SCHOOL YEARS</strong><br>
-    A chocolate. A memory. The beginning of a story.<br><br>
-    <strong>THE ACADEMY YEARS</strong><br>
-    The bowling spells. The hat-trick. The match-centre updates.<br><br>
-    <strong>THE COURT SIDE</strong><br>
-    One basketball game. One familiar face watching.<br><br>
-    <strong>THE MEMORY VAULT</strong><br>
-    Photographs and videos will be added here.
+  <div class="section-kicker reveal">Live · The birthday edition</div>
+  <h2 class="reveal">Ladies and gentlemen,<br><span style="color:var(--gold);font-style:italic">meet the birthday boy.</span></h2>
+  <p class="lede reveal">Tonight, the spotlight moves from the boundary to a player whose greatest strengths have never needed a scoreboard.</p>
+  <div class="announcer reveal">
+    <div><small>🎙 Match commentary · Special broadcast</small><p>“A fast bowler by training. An RCB loyalist by heart. And a player known for thoughtfulness, patience and an observant eye. Presenting — Laksh Vohra, turning 21.”</p></div>
+    <div class="mic">◉</div>
   </div>
 </section>
 
-<!-- SECRET LOCKER ROOM -->
-
-<section class="locker" id="locker">
-  <div class="eyebrow">RESTRICTED ACCESS</div>
-  <h2>THE <span class="gold">LOCKER ROOM.</span></h2>
-
-  <div class="locker-card">
-    <p>Before you enter, prove your cricket credentials.</p>
-
-    <div class="quiz-question">
-      What number does Virat Kohli wear?
-    </div>
-
-    <div class="quiz-options">
-      <button onclick="checkAnswer(7)">7</button>
-      <button onclick="checkAnswer(18)">18</button>
-      <button onclick="checkAnswer(45)">45</button>
-    </div>
-
-    <div id="secret-message">
-      ACCESS GRANTED.<br><br>
-      Welcome to the inner circle, Golu.<br>
-      <span style="font-size:12px">
-        Your personal surprise will be placed here.
-      </span>
-    </div>
+<section class="section" id="player">
+  <div class="section-kicker reveal">01 · The player</div><h2 class="reveal">The man behind<br><span style="color:var(--gold);font-style:italic">the jersey.</span></h2>
+  <div class="profile-grid">
+    <article class="panel reveal"><h3>Player profile</h3><p>Quiet presence. Sharp observation. A thoughtful mind and a soft heart. The kind of player who notices the little things.</p><div class="tags"><span class="tag">Fast bowler</span><span class="tag">RCB loyalist</span><span class="tag">Cricket enthusiast</span></div></article>
+    <article class="panel reveal"><h3>Off the field</h3><p>Chess, food, cats, Harry Potter, Bollywood and every sport worth watching. A man with many interests — and a famously calm temperament.</p><div class="tags"><span class="tag">Chess</span><span class="tag">Potterhead</span><span class="tag">Virat fan</span></div></article>
   </div>
 </section>
 
-<!-- FINAL BIRTHDAY SCREEN -->
-
-<section class="final">
-  <div class="eyebrow">THE NEXT INNINGS</div>
-  <div class="final-number">21</div>
-  <h2>Happy Birthday, <span class="gold">Laksh.</span></h2>
-  <p style="color:#aaa;margin-top:15px;letter-spacing:2px">
-    THE BEST IS YET TO COME.
-  </p>
+<section class="section" id="scorecard">
+  <div class="section-kicker reveal">02 · The scorecard</div><h2 class="reveal">Some numbers<br><span style="color:var(--gold);font-style:italic">are just for the fun of it.</span></h2>
+  <div class="score-grid">
+    <div class="stat reveal"><strong>21</strong><span>Years on the planet</span></div>
+    <div class="stat reveal"><strong>1</strong><span>Academy hat-trick</span></div>
+    <div class="stat reveal"><strong>18</strong><span>The inspiration</span></div>
+    <div class="stat reveal"><strong>100/100</strong><span>Patience rating · unofficial</span></div>
+    <div class="stat reveal"><strong>MAX</strong><span>Thoughtfulness</span></div>
+    <div class="stat reveal"><strong>∞</strong><span>Blush potential · unofficial</span></div>
+  </div>
+  <p class="disclaimer reveal">Playful birthday ratings are not official sporting statistics.</p>
 </section>
 
-<footer>
-  THE LAKSH VOHRA BIRTHDAY EDITION • 09.01.2027
-</footer>
+<section class="section" id="archives">
+  <div class="section-kicker reveal">03 · The archives</div><h2 class="reveal">Every great career<br><span style="color:var(--gold);font-style:italic">has its highlights.</span></h2>
+  <div class="archive-grid">
+    <article class="archive reveal"><span class="num">01</span><h3>The academy years</h3><p>Fast-bowling memories, match days and the hat-trick.</p></article>
+    <article class="archive reveal"><span class="num">02</span><h3>The school archives</h3><p>A place for photographs, clips and memories from the early innings.</p></article>
+    <article class="archive placeholder reveal"><span class="num">03</span><h3>More highlights</h3><p>Your photographs and videos can be added here when you're ready.</p></article>
+  </div>
+</section>
+
+<section class="section" id="locker">
+  <div class="section-kicker reveal">04 · Restricted access</div><h2 class="reveal">The locker room</h2>
+  <div class="locker reveal">
+    <p>Every player has a ritual. This one has a question.</p>
+    <p style="color:var(--muted);font-size:13px">Which number is forever associated with Laksh's favourite RCB player?</p>
+    <input id="lockerAnswer" type="text" inputmode="numeric" placeholder="Enter the number" aria-label="Locker room answer">
+    <br><button id="unlockBtn">Unlock access</button>
+    <p class="feedback" id="lockerFeedback" aria-live="polite"></p>
+    <div id="lockerSecret" hidden><h3 style="font:28px Georgia,serif;color:var(--gold)">Access granted.</h3><p>This is your private surprise space. Add your own message or media here when you're ready.</p></div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div>
+    <div class="section-kicker reveal">05 · The final whistle</div>
+    <h2 class="reveal">The next innings<br><span style="color:var(--gold);font-style:italic">start now, Laksh.</span></h2>
+    <div class="message-slot reveal">[Your personal birthday message goes here.]</div>
+    <div class="hero-sub reveal">Happy 21st birthday · 09.01.2027</div>
+  </div>
+</section>
+<footer class="footer">An independent birthday tribute · Not affiliated with Royal Challengers Bengaluru or its players</footer>
 
 <script>
-function startBroadcast() {
-  document.getElementById("opening").style.display = "none";
-
-  const broadcast = document.getElementById("broadcast");
-  broadcast.classList.add("show");
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+const stage=document.getElementById('numberStage');
+const caption=document.getElementById('transitionCaption');
+let played=false;
+function playNumberTransition(){
+  if(played)return; played=true;
+  stage.classList.add('playing');
+  caption.textContent='A NEW NUMBER. A NEW INNINGS.';
+  setTimeout(()=>{caption.textContent='VOHRA · 21';},1900);
 }
-
-function checkAnswer(answer) {
-  const message = document.getElementById("secret-message");
-
-  if (answer === 18) {
-    message.style.display = "block";
-  } else {
-    message.style.display = "block";
-    message.innerHTML =
-      "Not quite, Golu. Even a Kohli fan should know this one. Try again!";
-  }
-}
+window.addEventListener('load',()=>setTimeout(playNumberTransition,2300));
+document.getElementById('enterBtn').addEventListener('click',()=>document.getElementById('broadcast').scrollIntoView({behavior:'smooth'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('unlockBtn').addEventListener('click',()=>{
+  const answer=document.getElementById('lockerAnswer').value.trim();
+  const feedback=document.getElementById('lockerFeedback');
+  if(answer==='18'){document.getElementById('lockerSecret').hidden=false;feedback.textContent='Correct. Welcome in.'}
+  else feedback.textContent='Not quite. Take another shot.';
+});
+document.getElementById('lockerAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlockBtn').click()});
 </script>
-
 </body>
-</html>
+</html>'''
+
+(base / "index.html").write_text(html, encoding="utf-8")
+
+readme = """LAKSH VOHRA — BIRTHDAY BROADCAST WEBSITE
+
+CONTENTS
+- index.html
+- assets/virat-rcb-reference.webp (the photograph you uploaded)
+
+HOW TO USE WITH YOUR EXISTING GITHUB PAGES REPOSITORY
+1. Extract this ZIP.
+2. In your existing birthday-champion repository, upload/replace index.html.
+3. Create an assets folder in the repository and upload virat-rcb-reference.webp.
+4. Commit the changes. GitHub Pages will publish the update.
+
+OPTIONAL STADIUM VIDEO
+The site is already wired to play assets/stadium.mp4 as a muted, looping background.
+Download a suitable cricket/stadium clip from one of these free-stock pages, check the clip's individual licence, rename it stadium.mp4, and upload it into assets/:
+- Pexels cricket stadium at night: https://www.pexels.com/video/cricket-stadium-at-night-11755921/
+- Pexels aerial cricket match in India: https://www.pexels.com/video/aerial-night-view-of-cricket-match-in-india-32311041/
+- Mixkit free stadium footage: https://mixkit.co/free-stock-video/stadium/
+
+The website works without the video; it uses a dark blue gradient fallback.
+The 18-to-21 transition is built as webpage animation, not baked into a poster.
+Personal message and personal photos/videos are intentionally left as placeholders for you to supply.
+This is an independent fan tribute, not affiliated with RCB or Virat Kohli.
+"""
+(base / "README.txt").write_text(readme, encoding="utf-8")
+
+zip_path = Path("/mnt/data/laksh_birthday_broadcast_site.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for p in base.rglob("*"):
+        if p.is_file():
+            z.write(p, p.relative_to(base.parent))
+print(f"Created: {zip_path}")
