@@ -3,161 +3,306 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06152b">
+<meta name="theme-color" content="#0c0803">
 <title>Laksh Vohra — The Next Innings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#06152b;--navy2:#0a2342;--blue:#1768b4;--electric:#4da3ff;--red:#a8172b;--gold:#d9b66d;--cream:#f4efe4;--muted:#9fb1c8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--cream);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}a{color:inherit}.grain:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
-#intro{position:relative;min-height:100svh;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#123d68 0%,#081d38 43%,#020914 100%)}
-#stadiumVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.32;filter:saturate(.65) contrast(1.1)}
-#intro:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(1,8,18,.8),rgba(3,15,31,.28),rgba(1,8,18,.82)),linear-gradient(0deg,#06152b 0%,transparent 42%,rgba(2,8,18,.55))}
-.light{position:absolute;top:-20%;width:38vw;height:80vh;filter:blur(55px);opacity:.16;background:#4da3ff;transform:rotate(25deg);z-index:-1}.light.left{left:-18%}.light.right{right:-18%;background:#b51e38;transform:rotate(-25deg)}
-.topline{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid #d9b66d44;letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(--muted);z-index:3}.brand{color:var(--gold);font-weight:700;letter-spacing:.28em}
-.hero{width:min(1100px,92vw);text-align:center;padding:100px 0 70px;position:relative}.eyebrow{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-size:11px}
-.number-stage{height:clamp(220px,38vw,420px);display:grid;place-items:center;position:relative;margin:12px auto 0}
-.number{position:absolute;font-family:Georgia,serif;font-weight:900;font-size:clamp(180px,31vw,390px);line-height:.8;letter-spacing:-.09em;color:transparent;background:linear-gradient(145deg,#fff0bd 4%,#c89c45 35%,#fff0b5 52%,#9b6d26 75%,#f2d58c 95%);-webkit-background-clip:text;background-clip:text;text-shadow:0 12px 50px #0009;filter:drop-shadow(0 0 24px #d9b66d33);transform-origin:center;will-change:transform,opacity,filter}
-#num18{opacity:0;transform:scale(.72) translateY(28px);animation:numberIn 1.2s cubic-bezier(.16,1,.3,1) .4s forwards}
-#num21{opacity:0;transform:scale(1.24);filter:blur(18px);letter-spacing:-.07em}
-.number-stage.playing #num18{animation:numberOut 1.55s cubic-bezier(.65,0,.35,1) forwards}
-.number-stage.playing #num21{animation:numberInMorph 1.65s cubic-bezier(.16,1,.3,1) .72s forwards}
-@keyframes numberIn{to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes numberOut{0%{opacity:1;transform:scale(1);filter:blur(0)}45%{opacity:.92;transform:scale(1.04);filter:blur(1px)}100%{opacity:0;transform:scale(.62) translateY(-12px);filter:blur(20px)}}
-@keyframes numberInMorph{0%{opacity:0;transform:scale(1.22);filter:blur(20px)}55%{opacity:.9;filter:blur(3px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
-.number-stage:after{content:"";position:absolute;width:min(56vw,580px);height:2px;background:linear-gradient(90deg,transparent,var(--gold),#fff4c8,var(--gold),transparent);top:65%;opacity:0;box-shadow:0 0 25px #d9b66d;transition:opacity .5s}
-.number-stage.playing:after{opacity:1}
-.transition-caption{min-height:26px;color:#c7d5e7;letter-spacing:.42em;text-transform:uppercase;font-size:11px;margin-top:-8px}
-.hero-title{font-family:Georgia,serif;font-size:clamp(34px,6vw,76px);font-weight:400;line-height:1.02;margin:22px 0 12px;letter-spacing:-.035em}
-.hero-title span{color:var(--gold);font-style:italic}
-.hero-sub{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#c1d0e2}
-.enter{margin:38px auto 0;border:1px solid var(--gold);background:linear-gradient(110deg,#0b2a4d,#07172c);color:var(--cream);padding:17px 30px;letter-spacing:.2em;text-transform:uppercase;font-size:11px;cursor:pointer;transition:.3s;box-shadow:0 0 0 4px #d9b66d0d}
-.enter:hover{background:#153d66;box-shadow:0 0 28px #4da3ff55;transform:translateY(-3px)}
-.scroll{display:block;margin-top:28px;color:var(--muted);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
-.scroll:after{content:"↓";display:block;color:var(--gold);font-size:22px;margin-top:9px}
-#broadcast{padding:100px 7vw 90px;background:linear-gradient(180deg,#06152b,#0a2342 55%,#06152b);border-top:1px solid #d9b66d55}
-.section-kicker{text-align:center;color:var(--gold);font-size:10px;letter-spacing:.34em;text-transform:uppercase}
-h2{font:400 clamp(34px,5vw,62px)/1.05 Georgia,serif;text-align:center;margin:17px 0 22px}
-.lede{max-width:760px;text-align:center;margin:0 auto;color:#c1d0e2;font:italic 18px/1.7 Georgia,serif}
-.announcer{max-width:900px;margin:55px auto 0;border-top:1px solid #d9b66d66;border-bottom:1px solid #d9b66d66;padding:26px 0;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
-.announcer small{color:var(--gold);letter-spacing:.2em;text-transform:uppercase}.announcer p{font:italic 20px/1.6 Georgia,serif;margin:12px 0 0}.mic{font-size:36px;color:var(--gold)}
-.section{padding:100px 7vw;border-top:1px solid #ffffff12}.profile-grid{max-width:1050px;margin:45px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:linear-gradient(145deg,#0c2a4b,#07182e);border:1px solid #4da3ff35;padding:30px;min-height:190px}.panel h3{font:26px Georgia,serif;color:var(--gold);margin:0 0 12px}.panel p{color:#b8c9dd;line-height:1.7;margin:0}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.tag{border:1px solid #d9b66d55;padding:8px 11px;color:#e4d3a8;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.score-grid{max-width:1000px;margin:42px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#081c34;border:1px solid #d9b66d55;padding:24px 15px;text-align:center;transition:.25s}.stat:hover{transform:translateY(-5px);border-color:var(--electric)}.stat strong{display:block;font:42px Georgia,serif;color:var(--gold)}.stat span{font-size:10px;color:#b8c9dd;letter-spacing:.14em;text-transform:uppercase}.disclaimer{text-align:center;color:#7189a5;font-size:11px;margin-top:18px}
-.archive-grid{max-width:1000px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.archive{min-height:210px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#12385e,#07172b);border:1px solid #4da3ff44;position:relative;overflow:hidden}.archive:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#020914dd,transparent 75%)}.archive>*{position:relative}.archive .num{font:italic 44px Georgia,serif;color:#d9b66d66}.archive h3{font:24px Georgia,serif;margin:8px 0}.archive p{font-size:12px;color:#b8c9dd;line-height:1.5;margin:0}.placeholder{border-style:dashed}
-.locker{max-width:720px;margin:40px auto 0;text-align:center;background:#081c34;border:1px solid #d9b66d66;padding:35px}.locker input{width:min(280px,100%);padding:14px;background:#06152b;border:1px solid #55708f;color:white;text-align:center;letter-spacing:.15em;margin:15px 0}.locker button{padding:14px 22px;background:var(--gold);border:0;color:#09172a;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.feedback{min-height:22px;color:var(--gold);font-size:13px}
-.final{min-height:70vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,#164b79,#06152b 65%);padding:90px 7vw}.final h2{max-width:850px}.message-slot{max-width:720px;margin:20px auto;color:#c1d0e2;font:italic 18px/1.8 Georgia,serif;border-top:1px solid #d9b66d55;border-bottom:1px solid #d9b66d55;padding:28px 0}.footer{text-align:center;padding:24px;color:#7189a5;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:700px){.topline{padding:16px 5vw;font-size:8px}.hero{padding-top:110px}.number-stage{height:250px}.profile-grid,.archive-grid{grid-template-columns:1fr}.score-grid{grid-template-columns:repeat(2,1fr)}.announcer{grid-template-columns:1fr}.mic{display:none}.section{padding:75px 6vw}.hero-sub{line-height:1.8}.number{font-size:47vw}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root{--navy:#06152b;--gold:#e0b45a;--gold2:#fff0bd;--red:#a8172b;--cream:#f4efe4;--muted:#a9b6c6;--hand:'Caveat','Bradley Hand','Segoe Script',cursive;--type:'Special Elite','Courier New',monospace;--rh:clamp(180px,24vw,280px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html.locked,html.locked body{overflow:hidden}
+body{margin:0;background:var(--navy);color:var(--cream);font-family:var(--type);overflow-x:hidden}button{font-family:var(--type)}
+.grain:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--red),var(--gold),#fff0bd);box-shadow:0 0 12px var(--gold)}
+#spot{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),#e0b45a14,transparent 70%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+#flash{position:fixed;inset:0;background:#fff4d6;opacity:0;pointer-events:none;z-index:56}#flash.go{animation:flash 1.1s ease-out}@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+#gate{position:fixed;inset:0;z-index:80;background:#000;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1.1s,visibility 1.1s}#gate.off{opacity:0;visibility:hidden}
+#gate h1{font:700 clamp(44px,8vw,86px)/1 var(--hand);margin:14px 0 8px;color:var(--gold2);animation:gin 1.6s both}
+#gate p{color:var(--muted);font-size:13px;margin:0 0 30px;animation:gin 1.6s .5s both}.gatebtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:gin 1.6s 1s both}
+@keyframes gin{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.gold{border:1px solid var(--gold);background:linear-gradient(110deg,#3a2a0c,#150f05);color:var(--cream);padding:16px 26px;letter-spacing:.14em;text-transform:uppercase;font-size:11px;cursor:pointer;transition:.3s}
+.gold:hover,.gold:focus-visible{background:#5a4214;box-shadow:0 0 28px #e0b45a66;transform:translateY(-3px);outline:none}.ghost{background:transparent;border-color:#6d6150;color:var(--muted)}
+.ctl{position:fixed;top:54px;right:5vw;z-index:75;display:flex;gap:8px}
+.ctl button{background:#0c0803bb;backdrop-filter:blur(6px);border:1px solid #e0b45a66;color:var(--cream);padding:9px 13px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.ctl button:hover,.ctl button:focus-visible{border-color:var(--gold2);outline:none;box-shadow:0 0 16px #e0b45a55}#skipBtn.gone{display:none}
+#intro{position:relative;min-height:100svh;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#4a3410 0%,#1c1306 45%,#070402 100%)}
+#stadium{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#intro:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,#050301ee 100%)}
+#intro.shake .hero{animation:shake .6s}@keyframes shake{15%{transform:translate(-9px,5px)}30%{transform:translate(8px,-6px)}45%{transform:translate(-6px,-4px)}60%{transform:translate(5px,4px)}}
+.topline{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid #e0b45a44;letter-spacing:.16em;text-transform:uppercase;font-size:10px;color:var(--muted);z-index:3;background:#05030166}
+.brand{color:var(--gold);letter-spacing:.2em}.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e8344d;margin-right:9px;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+.hero{width:min(1100px,94vw);text-align:center;padding:100px 0 60px;position:relative}
+.eyebrow{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:11px}
+[data-in]{opacity:0;transform:translateY(26px);filter:blur(10px);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1),filter 1.2s}[data-in].show{opacity:1;transform:none;filter:none}
+.rig{--rh:inherit;height:var(--rh);display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.5vw,36px);margin:14px auto 0;transition:height 1.4s cubic-bezier(.16,1,.3,1)}
+.hero.compact .rig{height:clamp(110px,13vw,150px)}
+.slot{height:100%;aspect-ratio:200/230;opacity:0;transition:opacity 1.2s,transform 1.4s cubic-bezier(.3,1.4,.5,1),filter 1s}.slot svg{width:100%;height:100%;display:block;overflow:visible}
+#jR{transform:translateY(40px) scale(.85)}#jL{transform:translateY(-130px) rotate(-14deg) scale(1.2)}
+.slot.in{opacity:1;transform:none;filter:drop-shadow(0 0 26px #e0b45a77)}#jR.dim{opacity:.6;filter:saturate(.6)}
+.mid{display:grid;place-items:center;min-width:calc(var(--rh)*1.2);height:100%}
+.hero.compact .mid{min-width:150px}
+#num,#gt{grid-area:1/1;font-family:Georgia,serif;font-weight:900;line-height:.8;letter-spacing:-.06em;color:transparent;background:linear-gradient(145deg,#fff0bd 4%,#c89c45 35%,#fff0b5 52%,#9b6d26 75%,#f2d58c 95%);-webkit-background-clip:text;background-clip:text;will-change:transform,filter}
+#num{font-size:calc(var(--rh)*1.05);opacity:0;transition:font-size 1.4s}#gt{font-size:calc(var(--rh)*.9);opacity:0;transform:scale(.4);transition:opacity 1s,transform 1.2s cubic-bezier(.3,1.5,.5,1)}
+.hero.compact #num{font-size:130px}.hero.compact #gt{font-size:110px}
+#num.show{opacity:1;transition:opacity 1.4s}#num.gone{opacity:0!important;transform:scale(.6);transition:.8s}#gt.show{opacity:1;transform:none}
+#num.tick{animation:tick .45s cubic-bezier(.2,.8,.2,1)}@keyframes tick{0%{transform:translateY(-12%) scale(1.04);opacity:.3;filter:blur(8px)}100%{transform:none;opacity:1}}
+#num.hit{animation:hit 1.8s cubic-bezier(.16,1,.3,1)}@keyframes hit{0%{transform:scale(1.5);filter:blur(22px) drop-shadow(0 0 80px #fff)}35%{transform:scale(.96);filter:drop-shadow(0 0 70px #ffd98a)}100%{transform:scale(1);filter:drop-shadow(0 0 30px #d9b66d77)}}
+.cap{min-height:30px;color:#e8d8b0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-top:14px}
+.comm{max-width:760px;margin:22px auto 0;border-top:1px solid #e0b45a66;border-bottom:1px solid #e0b45a66;padding:16px 10px;opacity:0;transition:opacity 1s;min-height:110px}.comm.show{opacity:1}
+.commtag{color:var(--gold);font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.comm p{font:700 clamp(26px,3.4vw,38px)/1.25 var(--hand);margin:8px 0 0;color:var(--cream)}
+.typing:after,.comm p:not(:empty):after{content:"▌";color:var(--gold);animation:blink .8s steps(1) infinite;margin-left:2px}@keyframes blink{50%{opacity:0}}
+.hero-title{font:700 clamp(46px,8vw,96px)/.95 var(--hand);margin:24px 0 12px;color:var(--gold2)}.hero-title span{color:var(--gold)}
+.hero-sub{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#d9ccb0}
+.enter{margin:34px auto 0;display:block}
+.scroll{display:block;margin-top:26px;color:var(--muted);font-size:10px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none}.scroll:after{content:"↓";display:block;color:var(--gold);font-size:22px;margin-top:8px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(8px)}}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--red);border-block:1px solid #ffffff33;padding:11px 0;position:relative;z-index:6}
+.ticker div{display:inline-block;animation:marq 32s linear infinite;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#fff}.ticker b{color:var(--gold2);margin:0 18px}@keyframes marq{to{transform:translateX(-50%)}}
+#broadcast{padding:100px 7vw 90px;background:linear-gradient(180deg,#0c0803,#14233a 55%,#06152b);position:relative;overflow:hidden}
+#broadcast:before,.final:before{content:"";position:absolute;left:50%;top:-40%;width:160vmax;height:160vmax;margin-left:-80vmax;background:conic-gradient(from 0deg,transparent 0 8%,#e0b45a14 10%,transparent 12% 38%,#a8172b18 40%,transparent 42% 70%,#e0b45a12 72%,transparent 74%);animation:spin 40s linear infinite;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
+#broadcast>*,.final>*{position:relative}
+.kicker{text-align:center;color:var(--gold);font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+h2{font:700 clamp(46px,7vw,88px)/1 var(--hand);text-align:center;margin:14px 0 22px;color:var(--gold2)}h2 em{color:var(--gold)}
+.lede{max-width:720px;text-align:center;margin:0 auto;color:#d3dbe6;font:500 clamp(24px,2.6vw,30px)/1.4 var(--hand)}
+.section{padding:100px 7vw;border-top:1px solid #ffffff12;position:relative}
+.score-grid{max-width:1000px;margin:42px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#0a1a30;border:1px solid #e0b45a55;padding:24px 15px;text-align:center;transition:border-color .3s,box-shadow .3s}.stat:hover{border-color:var(--gold2);box-shadow:0 0 30px #e0b45a33}
+.stat strong{display:block;font:700 60px/1 var(--hand);color:var(--gold)}.stat span{display:block;margin-top:6px;font-size:11px;color:#c3cddb;letter-spacing:.1em;text-transform:uppercase;min-height:16px}
+.disclaimer{text-align:center;color:#8397ad;font-size:12px;margin-top:18px}
+.bowl{max-width:780px;margin:42px auto 0;border:1px solid #e0b45a66;background:#08182c;padding:22px 20px}
+.bowl h3{font:700 34px var(--hand);color:var(--gold);margin:0 0 12px;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--muted);font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:11px;border-bottom:1px solid #e0b45a55;padding:8px 6px}
+td{padding:14px 6px;text-align:center;border-bottom:1px dashed #ffffff22}th:first-child,td:first-child{text-align:left}td.w{color:var(--gold2);font-size:20px}
+.wickets{display:flex;justify-content:center;gap:34px;margin-top:26px}.wickets figure{margin:0;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.stump{width:58px;display:block;margin:0 auto 6px;overflow:visible}.stump g{fill:var(--cream);transform-origin:50% 100%;transform-box:fill-box}.stump .bail{fill:var(--gold)}
+.visible .stump g{animation:fall 3.6s cubic-bezier(.5,0,.8,.4) var(--d) forwards}@keyframes fall{0%,35%{transform:none;opacity:1}100%{transform:rotate(var(--r)) translate(6px,6px);opacity:.45}}
+.doc{background:#050301;padding:100px 6vw}
+.chap{max-width:980px;margin:70px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.chap:nth-child(even) .frame{order:2}
+.frame{background:#f2ead8;padding:14px 14px 46px;transform:rotate(-2.4deg);box-shadow:0 20px 50px #000a;position:relative;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.chap:nth-child(even) .frame{transform:rotate(2deg)}.frame:hover{transform:rotate(0) scale(1.03)}
+.frame:before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:26px;margin-left:-45px;background:#e0b45a99;transform:rotate(-3deg)}
+.frame .m{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#d8cdb4 0 10px,#e4dbc6 10px 20px);display:grid;place-items:center;color:#6b5e45;font-size:13px;text-align:center;overflow:hidden}.frame img,.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.frame figcaption{position:absolute;left:14px;right:14px;bottom:10px;font:700 24px var(--hand);color:#3b2f1a;text-align:center}
+.chap .no{color:var(--gold);font-size:11px;letter-spacing:.26em;text-transform:uppercase}.chap h3{font:700 clamp(44px,5vw,64px)/1 var(--hand);margin:8px 0 14px;color:var(--gold2)}.chap p{font:500 clamp(24px,2.5vw,29px)/1.4 var(--hand);color:#e4dccb;margin:0}
+.locker{max-width:720px;margin:40px auto 0;text-align:center;background:#0a1a30;border:1px solid #e0b45a66;padding:35px}.locker p{margin:0 0 10px;line-height:1.6}
+.locker input{width:min(280px,100%);padding:14px;background:#06152b;border:1px solid #6b7c92;color:#fff;text-align:center;letter-spacing:.15em;margin:15px 0;font-family:var(--type)}
+.locker input.bad{animation:shake2 .45s;border-color:#e8344d}@keyframes shake2{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
+.locker button{padding:14px 22px;background:var(--gold);border:0;color:#1a1206;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s}.locker button:hover{box-shadow:0 0 26px #e0b45a99;transform:translateY(-2px)}
+.feedback{min-height:22px;color:var(--gold);font-size:13px}#lockerSecret:not([hidden]){animation:unlock 1.2s cubic-bezier(.16,1,.3,1)}@keyframes unlock{from{opacity:0;transform:scale(.8);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+#lockerSecret h3{font:700 44px var(--hand);color:var(--gold);margin:8px 0}
+.final{min-height:70vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,#5a4214,#06152b 65%);padding:90px 7vw;position:relative;overflow:hidden}.final h2{max-width:850px}
+.message-slot{max-width:720px;margin:20px auto;color:#e8e0cf;font:500 clamp(26px,3vw,34px)/1.45 var(--hand);border-top:1px solid #e0b45a55;border-bottom:1px solid #e0b45a55;padding:28px 0}
+.footer{text-align:center;padding:24px;color:#8397ad;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(34px) scale(.98);filter:blur(6px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1),filter .9s}.reveal.visible{opacity:1;transform:none;filter:none}
+@media(max-width:700px){:root{--rh:120px}.topline{padding:16px 5vw;font-size:8px}.hero{padding-top:110px}.score-grid{grid-template-columns:repeat(2,1fr)}.section{padding:75px 6vw}.chap{grid-template-columns:1fr;gap:30px}.chap:nth-child(even) .frame{order:0}.ctl{top:48px}.hero.compact .rig{height:90px}.hero.compact #num{font-size:90px}.hero.compact #gt{font-size:80px}.hero.compact .mid{min-width:90px}.stat strong{font-size:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body class="grain">
+<div id="bar"></div><div id="spot"></div><canvas id="fx"></canvas><div id="flash"></div>
+
+<div id="gate"><div>
+  <div class="eyebrow">Live from the stadium</div>
+  <h1>The broadcast is about to begin.</h1>
+  <p>Best with sound on and the lights low.</p>
+  <div class="gatebtns"><button class="gold" id="withSound">Start with sound</button><button class="gold ghost" id="noSound">Start without sound</button></div>
+</div></div>
+<div class="ctl"><button id="skipBtn">Skip intro</button><button id="soundBtn" aria-pressed="false">Sound on</button></div>
+
 <section id="intro">
-  <video id="stadiumVideo" autoplay muted loop playsinline poster="assets/stadium-poster.jpg">
-    <source src="assets/stadium.mp4" type="video/mp4">
-  </video>
-  <div class="light left"></div><div class="light right"></div>
-  <div class="topline"><span class="brand">THE BIRTHDAY BROADCAST</span><span>09 JANUARY 2027&nbsp; · &nbsp;EDITION 21</span></div>
-  <main class="hero">
-    <div class="eyebrow">One legend inspires another</div>
-    <div class="number-stage" id="numberStage" aria-label="18 transforms into 21">
-      <div class="number" id="num18">18</div>
-      <div class="number" id="num21">21</div>
-    </div>
-    <div class="transition-caption" id="transitionCaption">THE NEXT INNINGS BEGIN</div>
-    <h1 class="hero-title">A new chapter.<br><span>A familiar kind of greatness.</span></h1>
-    <div class="hero-sub">Presenting · Laksh Vohra · 21</div>
-    <button class="enter" id="enterBtn">Enter the birthday broadcast&nbsp; →</button>
-    <a class="scroll" href="#broadcast">Scroll to begin</a>
+  <canvas id="stadium" aria-hidden="true"></canvas>
+  <div class="topline" data-in="a"><span class="brand"><span class="live"></span>The Birthday Broadcast</span><span id="dateLine"></span></div>
+  <main class="hero" id="hero">
+    <div class="eyebrow" data-in="a">One legend inspires another</div>
+    <div class="rig" id="rig"><div class="slot" id="jL"></div><div class="mid"><div id="num">18</div><div id="gt">&gt;</div></div><div class="slot" id="jR"></div></div>
+    <div class="cap" id="cap"></div>
+    <div class="comm" id="comm"><div class="commtag"><span class="live"></span>Live commentary</div><p id="commText"></p></div>
+    <h1 class="hero-title" data-in="b">A new chapter.<br><span>A familiar kind of greatness.</span></h1>
+    <div class="hero-sub" data-in="b" id="presenting"></div>
+    <button class="gold enter" id="enterBtn" data-in="b">Enter the birthday broadcast&nbsp; →</button>
+    <a class="scroll" href="#broadcast" data-in="b">Scroll to begin</a>
   </main>
 </section>
 
-<section id="broadcast">
-  <div class="section-kicker reveal">Live · The birthday edition</div>
-  <h2 class="reveal">Ladies and gentlemen,<br><span style="color:var(--gold);font-style:italic">meet the birthday boy.</span></h2>
-  <p class="lede reveal">Tonight, the spotlight moves from the boundary to a player whose greatest strengths have never needed a scoreboard.</p>
-  <div class="announcer reveal">
-    <div><small>🎙 Match commentary · Special broadcast</small><p>“A fast bowler by training. An RCB loyalist by heart. And a player known for thoughtfulness, patience and an observant eye. Presenting — Laksh Vohra, turning 21.”</p></div>
-    <div class="mic">◉</div>
-  </div>
-</section>
+<div class="ticker" aria-hidden="true"><div id="tickerTxt"></div></div>
 
-<section class="section" id="player">
-  <div class="section-kicker reveal">01 · The player</div><h2 class="reveal">The man behind<br><span style="color:var(--gold);font-style:italic">the jersey.</span></h2>
-  <div class="profile-grid">
-    <article class="panel reveal"><h3>Player profile</h3><p>Quiet presence. Sharp observation. A thoughtful mind and a soft heart. The kind of player who notices the little things.</p><div class="tags"><span class="tag">Fast bowler</span><span class="tag">RCB loyalist</span><span class="tag">Cricket enthusiast</span></div></article>
-    <article class="panel reveal"><h3>Off the field</h3><p>Chess, food, cats, Harry Potter, Bollywood and every sport worth watching. A man with many interests — and a famously calm temperament.</p><div class="tags"><span class="tag">Chess</span><span class="tag">Potterhead</span><span class="tag">Virat fan</span></div></article>
-  </div>
+<section id="broadcast">
+  <div class="kicker reveal" data-type>Live · The birthday edition</div>
+  <h2 class="reveal" data-type>Ladies and gentlemen,<br><em>meet the birthday boy.</em></h2>
+  <p class="lede reveal" data-type>Tonight, the spotlight moves from the boundary to a player whose greatest strengths have never needed a scoreboard.</p>
 </section>
 
 <section class="section" id="scorecard">
-  <div class="section-kicker reveal">02 · The scorecard</div><h2 class="reveal">Some numbers<br><span style="color:var(--gold);font-style:italic">are just for the fun of it.</span></h2>
-  <div class="score-grid">
-    <div class="stat reveal"><strong>21</strong><span>Years on the planet</span></div>
-    <div class="stat reveal"><strong>1</strong><span>Academy hat-trick</span></div>
-    <div class="stat reveal"><strong>18</strong><span>The inspiration</span></div>
-    <div class="stat reveal"><strong>100/100</strong><span>Patience rating · unofficial</span></div>
-    <div class="stat reveal"><strong>MAX</strong><span>Thoughtfulness</span></div>
-    <div class="stat reveal"><strong>∞</strong><span>Blush potential · unofficial</span></div>
-  </div>
-  <p class="disclaimer reveal">Playful birthday ratings are not official sporting statistics.</p>
+  <div class="kicker reveal" data-type>01 · The scorecard</div><h2 class="reveal" data-type>Some numbers<br><em>are just for the fun of it.</em></h2>
+  <div class="score-grid" id="stats"></div>
+  <p class="disclaimer reveal" data-type>Playful birthday ratings are not official sporting statistics.</p>
 </section>
 
-<section class="section" id="archives">
-  <div class="section-kicker reveal">03 · The archives</div><h2 class="reveal">Every great career<br><span style="color:var(--gold);font-style:italic">has its highlights.</span></h2>
-  <div class="archive-grid">
-    <article class="archive reveal"><span class="num">01</span><h3>The academy years</h3><p>Fast-bowling memories, match days and the hat-trick.</p></article>
-    <article class="archive reveal"><span class="num">02</span><h3>The school archives</h3><p>A place for photographs, clips and memories from the early innings.</p></article>
-    <article class="archive placeholder reveal"><span class="num">03</span><h3>More highlights</h3><p>Your photographs and videos can be added here when you're ready.</p></article>
-  </div>
+<section class="section" id="bowling">
+  <div class="kicker reveal" data-type>02 · The bowling card</div><h2 class="reveal" data-type>Figures<br><em>of the spell.</em></h2>
+  <div class="bowl reveal"><h3 data-type>Laksh Vohra · bowling</h3><table id="bowlTable"></table>
+    <div class="wickets" id="wickets"></div></div>
+</section>
+
+<section class="section doc" id="archives">
+  <div class="kicker reveal" data-type>03 · The documentary</div><h2 class="reveal" data-type>Every great career<br><em>has its highlights.</em></h2>
+  <div id="chapters"></div>
 </section>
 
 <section class="section" id="locker">
-  <div class="section-kicker reveal">04 · Restricted access</div><h2 class="reveal">The locker room</h2>
+  <div class="kicker reveal" data-type>04 · Restricted access</div><h2 class="reveal" data-type>The locker room</h2>
   <div class="locker reveal">
-    <p>Every player has a ritual. This one has a question.</p>
-    <p style="color:var(--muted);font-size:13px">Which number is forever associated with Laksh's favourite RCB player?</p>
-    <input id="lockerAnswer" type="text" inputmode="numeric" placeholder="Enter the number" aria-label="Locker room answer">
-    <br><button id="unlockBtn">Unlock access</button>
-    <p class="feedback" id="lockerFeedback" aria-live="polite"></p>
-    <div id="lockerSecret" hidden><h3 style="font:28px Georgia,serif;color:var(--gold)">Access granted.</h3><p>This is your private surprise space. Add your own message or media here when you're ready.</p></div>
+    <p data-type>Every player has a ritual. This one has a question.</p>
+    <p id="lockerQ" style="color:var(--muted);font-size:13px"></p>
+    <input id="lockerAnswer" type="text" inputmode="numeric" placeholder="Enter the number" aria-label="Locker room answer"><br>
+    <button id="unlockBtn">Unlock access</button><p class="feedback" id="lockerFeedback" aria-live="polite"></p>
+    <div id="lockerSecret" hidden><h3>Access granted.</h3><p id="secretTxt"></p></div>
   </div>
 </section>
 
-<section class="final" id="final">
-  <div>
-    <div class="section-kicker reveal">05 · The final whistle</div>
-    <h2 class="reveal">The next innings<br><span style="color:var(--gold);font-style:italic">start now, Laksh.</span></h2>
-    <div class="message-slot reveal">[Your personal birthday message goes here.]</div>
-    <div class="hero-sub reveal">Happy 21st birthday · 09.01.2027</div>
-  </div>
-</section>
+<section class="final" id="final"><div>
+  <div class="kicker reveal" data-type>05 · The final whistle</div>
+  <h2 class="reveal" data-type>The next innings<br><em>start now, Laksh.</em></h2>
+  <div class="message-slot reveal" id="finalMsg" data-type></div>
+  <div class="hero-sub reveal" data-type id="bdayLine"></div>
+</div></section>
 <footer class="footer">An independent birthday tribute · Not affiliated with Royal Challengers Bengaluru or its players</footer>
 
 <script>
-const stage=document.getElementById('numberStage');
-const caption=document.getElementById('transitionCaption');
-let played=false;
-function playNumberTransition(){
-  if(played)return; played=true;
-  stage.classList.add('playing');
-  caption.textContent='A NEW NUMBER. A NEW INNINGS.';
-  setTimeout(()=>{caption.textContent='VOHRA · 21';},1900);
-}
-window.addEventListener('load',()=>setTimeout(playNumberTransition,2300));
-document.getElementById('enterBtn').addEventListener('click',()=>document.getElementById('broadcast').scrollIntoView({behavior:'smooth'}));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.getElementById('unlockBtn').addEventListener('click',()=>{
-  const answer=document.getElementById('lockerAnswer').value.trim();
-  const feedback=document.getElementById('lockerFeedback');
-  if(answer==='18'){document.getElementById('lockerSecret').hidden=false;feedback.textContent='Correct. Welcome in.'}
-  else feedback.textContent='Not quite. Take another shot.';
-});
-document.getElementById('lockerAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlockBtn').click()});
+/* ============ EDIT YOUR CONTENT HERE ============ */
+const CONFIG={
+  dateLine:'09 January 2027 · Edition 21',
+  presenting:'Presenting · Laksh Vohra · 21',
+  commentary:[
+    'Good evening, and welcome to the stadium. We are live on the ninth of January.',
+    'The crowd is on its feet. Number 21 has taken guard.',
+    'A fast bowler. An RCB loyalist. A player who notices everything and says it quietly.',
+    'Ladies and gentlemen, Laksh Vohra. Turning twenty-one.'
+  ],
+  stats:[['21','Years on the planet'],['1','Academy hat-trick'],['18','The inspiration'],['100/100','Patience rating · unofficial'],['MAX','Thoughtfulness'],['∞','Blush potential · unofficial']],
+  bowling:{head:['Spell','O','M','R','W','Econ'],rows:[['The hat-trick','—','—','—','3','—']]},
+  ballLabels:['Ball 1','Ball 2','Ball 3'],
+  // media: put files in a "photos" folder, e.g. 'photos/chocolate.jpg' or 'photos/hattrick.mp4'. Leave '' for an empty frame.
+  chapters:[
+    {no:'Chapter one',title:'12th grade',text:'In 12th grade, you got me a chocolate.',media:'',cap:'The chocolate'},
+    {no:'Chapter two',title:'The academy app',text:'Your academy kept every cricketer’s score on an app. While you played, I would follow your match on it, like a school girl. It made me feel like a full lover girl.',media:'',cap:'Watching from the app'},
+    {no:'Chapter three',title:'The hat-trick',text:'At the academy, you took a hat-trick. Three wickets, three balls.',media:'',cap:'Three in three'}
+  ],
+  locker:{q:'Which number is forever associated with Laksh’s favourite RCB player?',answers:['18'],secret:'This is your private surprise space. Add your own message or media here when you’re ready.'},
+  finalMessage:'[Your personal birthday message goes here.]',
+  bdayLine:'Happy 21st birthday · 09.01.2027'
+};
+/* ================================================= */
+const $=id=>document.getElementById(id),root=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let skipped=false,started=false,muted=true,AC,master,crowd,cf,nb,lastK=0;
+
+/* ---------- build content from CONFIG ---------- */
+const jersey=(name,num,body,trim,ink)=>`<svg viewBox="0 0 200 230" aria-label="${name} ${num} jersey"><path d="M62 8 18 34 0 92l36 16 10-20v134h108V88l10 20 36-16-18-58L138 8Q100 40 62 8Z" fill="${body}" stroke="${trim}" stroke-width="4" stroke-linejoin="round"/><path d="M62 8Q100 40 138 8" fill="none" stroke="${trim}" stroke-width="8"/><path d="M46 88v134M154 88v134" stroke="${trim}" stroke-width="3" opacity=".5"/><text x="100" y="70" text-anchor="middle" font-family="Arial" font-weight="700" font-size="21" letter-spacing="3" fill="${ink}">${name}</text><text x="100" y="170" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="94" fill="${ink}">${num}</text></svg>`;
+$('jR').innerHTML=jersey('KOHLI',18,'#9d1427','#e0b45a','#f6e2a8');
+$('jL').innerHTML=jersey('VOHRA',21,'#0a2342','#e0b45a','#f6e2a8');
+$('dateLine').textContent=CONFIG.dateLine;$('presenting').textContent=CONFIG.presenting;$('bdayLine').textContent=CONFIG.bdayLine;
+const tk='<span>Live · Happy birthday Laksh<b>◆</b>21 not out<b>◆</b>Fast bowler. Thinker. Birthday boy<b>◆</b>The crowd is on its feet<b>◆</b></span>';$('tickerTxt').innerHTML=tk+tk+tk+tk;
+$('stats').innerHTML=CONFIG.stats.map(s=>{const m=/^\d+$/.test(s[0])||s[0]==='100/100';return `<div class="stat reveal tilt"><strong ${m?`data-count="${parseInt(s[0])}" ${s[0].includes('/')?'data-suffix="/100"':''}`:''}>${s[0]}</strong><span data-type>${s[1]}</span></div>`}).join('');
+const B=CONFIG.bowling;$('bowlTable').innerHTML=`<tr>${B.head.map(h=>`<th>${h}</th>`).join('')}</tr>`+B.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===4?'w':''}">${c}</td>`).join('')}</tr>`).join('');
+const stump=(d,r)=>`<svg class="stump" viewBox="0 0 60 70" style="--d:${d}s;--r:${r}deg"><g><rect x="10" y="12" width="5" height="56" rx="2"/><rect x="27" y="12" width="5" height="56" rx="2"/><rect x="44" y="12" width="5" height="56" rx="2"/></g><g class="bail"><rect class="bail" x="9" y="7" width="22" height="3"/><rect class="bail" x="29" y="7" width="22" height="3"/></g></svg>`;
+$('wickets').innerHTML=CONFIG.ballLabels.map((l,i)=>`<figure>${stump(i*.9,[-60,55,-80][i])}${l}</figure>`).join('');
+$('chapters').innerHTML=CONFIG.chapters.map(c=>{const m=c.media?(/\.(mp4|webm|mov)$/i.test(c.media)?`<video src="${c.media}" controls muted playsinline loop></video>`:`<img src="${c.media}" alt="${c.cap}">`):'Photo or video goes here';
+ return `<article class="chap reveal"><figure class="frame" style="margin:0"><div class="m">${m}</div><figcaption>${c.cap}</figcaption></figure><div><div class="no" data-type>${c.no}</div><h3 data-type>${c.title}</h3><p data-type>${c.text}</p></div></article>`}).join('');
+$('lockerQ').textContent=CONFIG.locker.q;$('secretTxt').textContent=CONFIG.locker.secret;$('finalMsg').textContent=CONFIG.finalMessage;
+
+/* ---------- sound (generated in the browser, no audio files) ---------- */
+function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:1;master.connect(AC.destination);
+  const len=AC.sampleRate*3,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
+  const s=AC.createBufferSource();s.buffer=buf;s.loop=true;cf=AC.createBiquadFilter();cf.type='bandpass';cf.frequency.value=500;cf.Q.value=.5;crowd=AC.createGain();crowd.gain.value=0;s.connect(cf);cf.connect(crowd);crowd.connect(master);s.start();crowd.gain.linearRampToValueAtTime(.4,AC.currentTime+4);
+  nb=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate);const n=nb.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1}
+function setMuted(m){muted=m;$('soundBtn').textContent=m?'Sound on':'Sound off';$('soundBtn').setAttribute('aria-pressed',String(!m));if(!m)initAudio();if(m&&window.speechSynthesis)speechSynthesis.cancel();if(AC){master.gain.setTargetAtTime(m?0:1,AC.currentTime,.1);if(!m&&AC.state==='suspended')AC.resume()}}
+function key(){if(!AC||muted)return;const t=AC.currentTime;if(t-lastK<.035)return;lastK=t;
+  const s=AC.createBufferSource();s.buffer=nb;s.playbackRate.value=.8+Math.random()*.7;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=1600;const g=AC.createGain();g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.045);s.connect(f);f.connect(g);g.connect(master);s.start(t);
+  const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=150+Math.random()*40;og.gain.setValueAtTime(.06,t);og.gain.exponentialRampToValueAtTime(.001,t+.03);o.connect(og);og.connect(master);o.start(t);o.stop(t+.04)}
+function tickSfx(){if(!AC||muted)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='square';o.frequency.value=1100;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(master);o.start(t);o.stop(t+.08)}
+function thud(){if(!AC||muted)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(35,t+.7);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+1);o.connect(g);g.connect(master);o.start(t);o.stop(t+1.1)}
+function cheer(){if(!AC)return;const t=AC.currentTime;crowd.gain.cancelScheduledValues(t);crowd.gain.linearRampToValueAtTime(1.6,t+.6);crowd.gain.linearRampToValueAtTime(.45,t+5);cf.frequency.cancelScheduledValues(t);cf.frequency.linearRampToValueAtTime(1200,t+.6);cf.frequency.linearRampToValueAtTime(550,t+5)}
+function say(t){return new Promise(res=>{if(muted||!window.speechSynthesis){res();return}const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=.85;const v=speechSynthesis.getVoices().find(v=>/en-IN|en-GB/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=res;speechSynthesis.speak(u);setTimeout(res,12000)})}
+
+/* ---------- typing with key clicks ---------- */
+async function setType(el,t,sp=34){el.textContent='';for(let i=0;i<t.length;i++){if(skipped)return;el.textContent=t.slice(0,i+1);if(t[i]!==' ')key();await sleep(sp+Math.random()*12)}}
+function prep(el){if(RM||el._t)return;el._t=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(n.nodeValue.trim())el._t.push([n,n.nodeValue]);el._t.forEach(([n])=>n.nodeValue='')}
+let pending=0,typeQ=Promise.resolve();
+function typeEl(el){if(!el._t)return;pending++;typeQ=typeQ.then(async()=>{const fast=pending>3?6:0;el.classList.add('typing');for(const[n,t]of el._t){for(let i=0;i<t.length;i++){n.nodeValue=t.slice(0,i+1);if(t[i]!==' ')key();await sleep(fast||(t.length>60?15:30))}}el.classList.remove('typing');pending--})}
+document.querySelectorAll('[data-type]').forEach(prep);
+
+/* ---------- confetti ---------- */
+const fx=$('fx'),fc=fx.getContext('2d');let bits=[];const sizeFx=()=>{fx.width=innerWidth;fx.height=innerHeight};sizeFx();
+function burst(x,y,n=140){if(RM)return;const cols=['#e0b45a','#fff0bd','#a8172b','#f4efe4','#c89c45'];for(let i=0;i<n;i++){const a=Math.random()*6.28,s=4+Math.random()*10;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,w:5+Math.random()*6,h:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%5],life:1})}}
+(function drawFx(){fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.life>0);for(const b of bits){b.vy+=.22;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.life-=.007;fc.save();fc.globalAlpha=Math.max(b.life,0);fc.translate(b.x,b.y);fc.rotate(b.r);fc.fillStyle=b.c;fc.fillRect(-b.w/2,-b.h/2,b.w,b.h);fc.restore()}requestAnimationFrame(drawFx)})();
+
+/* ---------- golden stadium ---------- */
+const sc=$('stadium'),ctx=sc.getContext('2d');let W,H,lights=0,cheerLvl=0,T=0,flashes=[],vis=true;
+function sizeSc(){const d=Math.min(devicePixelRatio||1,2);W=sc.clientWidth;H=sc.clientHeight;sc.width=W*d;sc.height=H*d;ctx.setTransform(d,0,0,d,0,0)}sizeSc();
+const towers=[.1,.3,.7,.9];
+(function drawStadium(){requestAnimationFrame(drawStadium);if(!vis)return;
+  T+=.016;lights+=((started||skipped?1:0)-lights)*.018;cheerLvl*=.992;ctx.clearRect(0,0,W,H);
+  const pg=ctx.createRadialGradient(W/2,H*.7,10,W/2,H*.7,W*.55);pg.addColorStop(0,`rgba(230,170,60,${.26*lights})`);pg.addColorStop(1,'transparent');ctx.fillStyle=pg;ctx.fillRect(0,0,W,H);
+  towers.forEach((p,i)=>{const on=Math.max(0,Math.min(1,lights*5-i*.9)),a=on*(.88+Math.sin(T*9+i*3)*.04+(lights<.95?Math.random()*.1:0)),x=W*p,tx=W*(.5+(p-.5)*.15);
+    const g=ctx.createLinearGradient(x,0,tx,H*.8);g.addColorStop(0,`rgba(255,220,140,${.36*a})`);g.addColorStop(1,'rgba(255,190,80,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-8,0);ctx.lineTo(x+8,0);ctx.lineTo(tx+W*.14,H*.82);ctx.lineTo(tx-W*.14,H*.82);ctx.closePath();ctx.fill();
+    const lg=ctx.createRadialGradient(x,6,0,x,6,70);lg.addColorStop(0,`rgba(255,244,210,${.95*a})`);lg.addColorStop(.3,`rgba(255,200,100,${.4*a})`);lg.addColorStop(1,'transparent');ctx.fillStyle=lg;ctx.fillRect(x-80,0,160,90)});
+  const cr=cheerLvl;
+  for(let r=0;r<6;r++){const base=H*(.64+r*.065),step=13+r*3,rad=2.6+r*.9;
+    for(let x=(r%2)*step/2;x<W+step;x+=step){const wave=Math.sin(x*.012-T*(2+cr*3)+r*.7)*(1.5+cr*7),y=base+wave,lit=.18+.5*lights*(.5+.5*Math.sin(x*.05+r));
+      ctx.fillStyle=`rgb(${22+lit*150|0},${14+lit*100|0},${6+lit*36|0})`;ctx.fillRect(x-rad*1.1,y+rad,rad*2.2,H-y);ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();
+      if(cr>.25&&((x*7+r*13|0)%5===0)){ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+rad,y+rad);ctx.lineTo(x+rad*1.6,y-rad*3.2-wave);ctx.stroke()}}}
+  if(lights>.7&&Math.random()<.18+cr*.9)flashes.push({x:Math.random()*W,y:H*(.62+Math.random()*.3),l:1});flashes=flashes.filter(f=>f.l>0);
+  for(const f of flashes){f.l-=.05;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,14);g.addColorStop(0,`rgba(255,244,210,${f.l})`);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(f.x-14,f.y-14,28,28)}
+  const fg=ctx.createLinearGradient(0,H*.55,0,H);fg.addColorStop(0,'transparent');fg.addColorStop(1,'rgba(5,3,1,.6)');ctx.fillStyle=fg;ctx.fillRect(0,H*.55,W,H*.45)})();
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('intro'));addEventListener('resize',()=>{sizeSc();sizeFx()});
+
+/* ---------- opening sequence ---------- */
+const num=$('num'),hero=$('hero'),cap=$('cap'),comm=$('comm'),commText=$('commText');
+const show=g=>document.querySelectorAll(`[data-in="${g}"]`).forEach(e=>e.classList.add('show'));
+const retrig=c=>{num.classList.remove('tick','hit');void num.offsetWidth;num.classList.add(c)};
+const w=async ms=>{await sleep(ms);return skipped};
+const unlock=()=>{$('skipBtn').classList.add('gone');root.classList.remove('locked')};
+function finish(){if(window.speechSynthesis)speechSynthesis.cancel();num.classList.add('gone');$('gt').classList.add('show');$('jL').classList.add('in');$('jR').classList.add('in','dim');hero.classList.add('compact');cap.textContent='Vohra. 21.';comm.classList.add('show');commText.textContent=CONFIG.commentary[CONFIG.commentary.length-1];show('a');show('b');unlock()}
+function bang(n){$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');$('intro').classList.add('shake');setTimeout(()=>$('intro').classList.remove('shake'),700);const r=hero.getBoundingClientRect();burst(innerWidth/2,Math.max(120,r.top+r.height*.3),n);cheerLvl=1;thud();cheer()}
+async function runIntro(){
+  started=true;$('gate').classList.add('off');if(RM){finish();return}
+  if(await w(1800))return;show('a');if(await w(1300))return;
+  $('jR').classList.add('in');num.classList.add('show');await setType(cap,'Eighteen. Virat Kohli’s number.');if(await w(1800))return;
+  for(const n of [19,20]){num.textContent=n;retrig('tick');tickSfx();cheerLvl=Math.max(cheerLvl,.3);if(await w(650))return}
+  num.textContent='21';retrig('hit');bang(150);await setType(cap,'Twenty-one.');if(await w(1800))return;
+  num.classList.add('gone');$('gt').classList.add('show');$('jL').classList.add('in');$('jR').classList.add('dim');bang(110);await setType(cap,'Vohra. 21.');if(await w(2000))return;
+  hero.classList.add('compact');if(await w(1500))return;
+  comm.classList.add('show');
+  for(const line of CONFIG.commentary){const p=say(line);await setType(commText,line,32);await p;if(await w(600))return}
+  show('b');unlock();setTimeout(()=>burst(innerWidth*.2,innerHeight*.8,60),400);setTimeout(()=>burst(innerWidth*.8,innerHeight*.8,60),700)}
+const begin=s=>{root.classList.add('locked');setMuted(!s);runIntro()};root.classList.add('locked');
+$('withSound').onclick=()=>begin(true);$('noSound').onclick=()=>begin(false);
+$('skipBtn').onclick=()=>{skipped=true;started=true;$('gate').classList.add('off');finish();cheerLvl=.5};
+$('soundBtn').onclick=()=>setMuted(!muted);
+$('enterBtn').onclick=()=>{burst(innerWidth/2,innerHeight*.6,80);$('broadcast').scrollIntoView({behavior:'smooth'})};
+
+/* ---------- scroll, reveals, count-up ---------- */
+addEventListener('scroll',()=>{const y=scrollY,max=document.body.scrollHeight-innerHeight;$('bar').style.width=(y/max*100)+'%';if(y<innerHeight&&!RM){hero.style.transform=`translateY(${y*.2}px)`;hero.style.opacity=Math.max(0,1-y/(innerHeight*.85))}},{passive:true});
+function countUp(el){const to=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+(p<1?'':suf);if(p<1)requestAnimationFrame(f)})(t0)}
+let finalDone=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+  const sibs=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));el.style.transitionDelay=Math.max(0,sibs.indexOf(el))*110+'ms';el.classList.add('visible');io.unobserve(el);
+  (el.matches('[data-type]')?[el]:[]).concat([...el.querySelectorAll('[data-type]')]).forEach(typeEl);
+  const s=el.querySelector('[data-count]');if(s&&!RM)countUp(s);
+  if(el.closest('#final')&&!finalDone){finalDone=true;setTimeout(()=>{burst(innerWidth*.3,innerHeight*.9,90);burst(innerWidth*.7,innerHeight*.9,90);cheer();cheerLvl=1},600)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- pointer: spotlight and tilt ---------- */
+addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')},{passive:true});
+document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{if(RM||e.pointerType==='touch'||!c.classList.contains('visible'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='transform .12s';c.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-5px)`});
+  c.addEventListener('pointerleave',()=>{c.style.transition='transform .6s cubic-bezier(.16,1,.3,1)';c.style.transform=''})});
+
+/* ---------- locker ---------- */
+const ans=$('lockerAnswer'),fb=$('lockerFeedback');
+$('unlockBtn').addEventListener('click',()=>{if(CONFIG.locker.answers.includes(ans.value.trim())){$('lockerSecret').hidden=false;fb.textContent='Correct. Welcome in.';const r=ans.getBoundingClientRect();burst(r.left+r.width/2,r.top,120);cheerLvl=1;cheer();thud()}
+  else{fb.textContent='Not quite. Take another shot.';ans.classList.remove('bad');void ans.offsetWidth;ans.classList.add('bad')}});
+ans.addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click()});
 </script>
 </body>
-</html>'''
-
-
-        if p.is_file():
-            z.write(p, p.relative_to(base.parent))
-print(f"Created: {zip_path}")
+</html>
