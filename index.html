@@ -1,15 +1,4 @@
-from pathlib import Path
-import shutil, zipfile, textwrap, os
-base = Path("/mnt/data/laksh_birthday_site")
-assets = base / "assets"
-assets.mkdir(parents=True, exist_ok=True)
-
-# Use the exact photograph uploaded by the user.
-src_img = Path("/mnt/data/image.webp")
-if src_img.exists():
-    shutil.copy2(src_img, assets / "virat-rcb-reference.webp")
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
